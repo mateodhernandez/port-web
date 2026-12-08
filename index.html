@@ -90,6 +90,13 @@ animation:{label:"Animation",items:[
 {t:"Just Smile, Baby",y:2026,len:"0:58",src:"assets/just-smile-baby.mp4",d:"",p:5},
 {t:"Drinking Age",y:2026,len:"1:26",src:"assets/drinking-age.mp4",d:"",p:2},
 {t:"Solid Dance Tutorial",y:2026,len:"0:49",src:"assets/solid-dance-tutorial.mp4",d:"",p:0}]},
+enc:{label:"ENC",dir:"ENC",items:[
+{t:"Global Revision",y:2026,img:"assets/global-revision.png",p:1},
+{t:"ENC2135 Reflection",y:2026,p:1,txt:[
+"In ENC2135, the one thing that stayed consistent throughout the course and assignments was the focus on rhetoric and how to appeal to our audiences and make an argument or claim convincingly. Whether it was making commercials or songs or creating a website to sell myself, the projects in the course helped me learn how to address and appeal to my audience.",
+"Project 2 was a major component in honing skills to cater to an audience, as it forced me to use different compositions to address different audiences. It was interesting for me as I used 3 radically different compositions, including an infomercial, a cover of a cloud rap song, and an email. Each had unique characteristics that I had to adhere to, like using a voiceover and creating a before/after narrative with the infomercial or using vocal effects to emulate traditional underground cloud rap or including a subject line and greeting for my email. Having to consciously think about and incorporating these aspects into their respective compositions allowed me to think more about how they work to persuade the specific audience it is trying to reach. The project clearly illustrated how there can be multiple different and creative ways to share my same message on second screens to different audiences, as in my composition I addressed teens and young adults, 25–40-year-olds, and television executives.",
+"The website allowed us to apply what we had learned about rhetoric and appealing to our audience to selling ourselves to our desired audience. For me specifically, it was very useful since I had wanted a website that acted as my portfolio showcasing my video and animation work for a while, and thinking about that through the lens of a rhetorical appeal benefited the process. I had to think about my choices a little more deliberately than I usually would. I wanted to emulate the website of an artist that I like, JPEGMAFIA, as his website resembles the desktop of a MacBook. For mine, I went for an older Windows 90s-2000s look, using the classic Windows Bliss background and a similar folder design to the Windows 95 folders. The pop-up for folder content also resembles the Windows 95 pop-up UIs, which works to create the older aesthetic that I am going for. This helps attract an audience of older teens to adults, about 16–35-year-olds, as this age group is typically drawn to older tech, either due to nostalgia or an interest in the older digital world. This design also helps keep my website simple, only having folders that open to my videos, an about me file, contact info, and a link to my YouTube channel. I intentionally concentrated the website onto a single page so that all the information was accessible and easy to access and not spread across multiple different pages or below an infinite scroll. This was something I was especially conscious about when considering my audience and their engagement with my site, as people are generally less likely to want to scour a website looking for information. Presenting everything I want them to see on a single, visually appealing page makes it so my audience sees everything I want them to.",
+"Overall, these two projects, and the course as a whole, helped me better understand how to appeal to my audience using different compositions and different messages."]}]},
 };
 /* ================================= */
 const desk=document.getElementById('desk'),coarse=matchMedia('(pointer:coarse)').matches;
@@ -103,7 +110,7 @@ bin:'<svg width="40" height="32" viewBox="0 0 40 32"><path d="M9 8h22l-2 22H11z"
 yt:'<svg width="40" height="32" viewBox="0 0 40 32"><rect x="2" y="3.5" width="36" height="25" rx="7" fill="#ff0000"/><path d="M16 10l10.5 6L16 22z" fill="#fff"/></svg>'};
 const art=(i,cls='')=>{const c=P[i%P.length];return `<div class="art ${cls}" style="--c1:${c[0]};--c2:${c[1]};--c3:${c[2]};--c4:${c[3]}"><i></i></div>`};
 let z=10,n=0;
-const iconFor=i=>i.startsWith('f-')?svg.folder:(i.startsWith('p-video')||i.startsWith('p-anim'))?svg.film:(i.startsWith('p-photo')||i.endsWith('-v'))?svg.cam:i=='about'?svg.pg:i=='bin'?svg.bin:svg.mail;
+const iconFor=i=>i.startsWith('f-')?svg.folder:(i.startsWith('p-video')||i.startsWith('p-anim'))?svg.film:(i.startsWith('p-photo')||i.endsWith('-v'))?svg.cam:(i=='about'||i.startsWith('p-enc'))?svg.pg:i=='bin'?svg.bin:svg.mail;
 function win(id,title,html,o={}){
  let w=document.getElementById(id);
  if(w){if(w._t)w._rs();front(w);return w}
@@ -130,8 +137,8 @@ function icons(list){return list.map(a=>`<button class="ic" data-k="${a.k}">${a.
 function wire(w,fn){w.querySelectorAll('.ic').forEach(b=>{b.onclick=()=>{w.querySelectorAll('.ic').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(coarse)fn(b.dataset.k)};b.ondblclick=()=>fn(b.dataset.k)})}
 
 function manager(){
- const go=k=>({video:()=>folder('video'),animation:()=>folder('animation'),about,contact,bin,yt:()=>window.open('https://www.youtube.com/@mateodjhernandez','_blank','noopener')}[k]||(()=>{}))();
- const list=[{k:'video',l:'Videos',svg:svg.folder.replace('#ffaa00','#55ffff')},{k:'animation',l:'Animations',svg:svg.folder.replace('#ffaa00','#ff55ff')},{k:'about',l:'About.txt',svg:svg.pg},{k:'contact',l:'Contact',svg:svg.mail},{k:'yt',l:'YouTube',svg:svg.yt},{k:'bin',l:'Recycle Bin',svg:svg.bin}];
+ const go=k=>({video:()=>folder('video'),animation:()=>folder('animation'),enc:()=>folder('enc'),about,contact,bin,yt:()=>window.open('https://www.youtube.com/@mateodjhernandez','_blank','noopener')}[k]||(()=>{}))();
+ const list=[{k:'video',l:'Videos',svg:svg.folder.replace('#ffaa00','#55ffff')},{k:'animation',l:'Animations',svg:svg.folder.replace('#ffaa00','#ff55ff')},{k:'enc',l:'ENC',svg:svg.folder},{k:'about',l:'About.txt',svg:svg.pg},{k:'contact',l:'Contact',svg:svg.mail},{k:'yt',l:'YouTube',svg:svg.yt},{k:'bin',l:'Recycle Bin',svg:svg.bin}];
  const box=document.getElementById('icons');
  box.innerHTML=list.map(a=>`<button class="di" data-k="${a.k}">${a.svg}<span>${a.l}</span></button>`).join('');
  box.querySelectorAll('.di').forEach(b=>{b.onclick=()=>{box.querySelectorAll('.di').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');if(coarse)go(b.dataset.k)};b.ondblclick=()=>go(b.dataset.k);b.onkeydown=e=>{if(e.key=='Enter')go(b.dataset.k)}});
@@ -141,16 +148,18 @@ function manager(){
 
 function folder(kind){
  const D=DATA[kind],id='f-'+kind;
- const w=win(id,`C:\\PORTFOLIO\\${D.label.toUpperCase()}S`,`<div class="menu"><button data-o>Open</button><button data-s="y">Sort: Year</button><button data-s="t">Sort: Title</button></div>
+ const w=win(id,`C:\\PORTFOLIO\\${D.dir||D.label.toUpperCase()+'S'}`,`<div class="menu"><button data-o>Open</button><button data-s="y">Sort: Year</button><button data-s="t">Sort: Title</button></div>
  <div class="body"><div class="grid"></div></div><div class="status"></div>`,{w:500,x:90,y:80});
  let items=D.items.map((it,i)=>({...it,i}));
- const draw=()=>{w.querySelector('.grid').innerHTML=icons(items.map(it=>({k:it.i,l:it.t,th:art(it.p,'th')})));w.querySelector('.status').textContent=items.length+' project(s)  |  '+(kind!='photo'?'Double-click to play':'Double-click to view');wire(w,k=>project(kind,+k))};
+ const draw=()=>{w.querySelector('.grid').innerHTML=icons(items.map(it=>({k:it.i,l:it.t,th:it.img?`<div class="th" style="background:url(${it.img}) top center/cover"></div>`:it.txt?svg.pg:art(it.p,'th')})));w.querySelector('.status').textContent=items.length+' project(s)  |  '+((kind=='video'||kind=='animation')?'Double-click to play':'Double-click to view');wire(w,k=>project(kind,+k))};
  draw();
  w.querySelector('[data-o]').onclick=()=>{const s=w.querySelector('.ic.sel');if(s)project(kind,+s.dataset.k)};
  w.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>{const f=b.dataset.s;items.sort((a,c)=>f=='y'?c.y-a.y:a.t.localeCompare(c.t));draw()})}
 
 function project(kind,i){
  const it=DATA[kind].items[i],id=`p-${kind}-${i}`;
+ if(it.txt){win(id,it.t,`<div class="body about" style="user-select:text;-webkit-user-select:text;padding:14px;line-height:1.5">${it.txt.map(p=>'<p>'+p+'</p>').join('')}</div><div class="status">${it.txt.join(' ').split(' ').length} words</div>`,{w:520,x:130,y:24});return}
+ if(it.img){win(id,it.t+' - Image Viewer',`<div class="body" style="background:#000;padding:0"><img src="${it.img}" alt="${it.t}" style="display:block;width:100%;height:auto"></div><div class="status">${it.t}</div>`,{w:460,x:150,y:20});return}
  if(kind!='photo'){
   const w=win(id,it.t+' - Media Player',`<div class="body gray">${it.src?`<video controls playsinline preload="metadata" src="${it.src}" style="display:block;width:100%;aspect-ratio:16/9;background:#000;border:2px solid #000"></video>`:`<div class="screen">${art(it.p)}<div class="play">&#9654;</div></div><div class="bar"><div></div></div>`}
   <div class="meta"><h3>${it.t} (${it.y})</h3>Runtime ${it.len}<br>${it.d}${it.yt?`<br><a href="${it.yt}" target="_blank" rel="noopener" style="color:var(--title)">Watch full quality on YouTube</a>`:''}</div></div>`,{w:440,x:150,y:60});
